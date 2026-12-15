@@ -2,13 +2,13 @@
 
 set -o pipefail
 
-VERSION="1.0.0"
+VERSION="1.0.1"
 
 usage() {
   cat << 'USAGE'
-drydiff v1.0.0
+drydiff v1.0.1
 
-Usage: drydiff.sh [-e "ssh ..."] [--rsh="ssh ..."] <src> <dst>
+Usage: drydiff [-e "ssh ..."] [--rsh="ssh ..."] <src> <dst>
 
 Compare two paths (local or remote) using rsync in dry-run mode.
 Shows a compact summary of differences without transferring files.
@@ -20,9 +20,9 @@ Options:
   -v, --version   Show version
 
 Examples:
-  drydiff.sh ./local/ ./backup/
-  drydiff.sh -e "ssh -i ~/.ssh/id_ed25519 -p 2222" /home/user/data/ user@host:/backup/data/
-  drydiff.sh --rsh="ssh -J jump@bastion" ./src/ user@host:/dst/
+  drydiff ./local/ ./backup/
+  drydiff -e "ssh -i ~/.ssh/id_ed25519 -p 2222" /home/user/data/ user@host:/backup/data/
+  drydiff --rsh="ssh -J jump@bastion" ./src/ user@host:/dst/
 
 Status legend:
   +SRC   Present only on source

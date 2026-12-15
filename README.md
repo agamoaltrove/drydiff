@@ -27,13 +27,14 @@ It wraps `rsync` and presents a compact, readable summary of differences without
 
 ```bash
 # Make executable
-chmod +x drydiff.sh
+chmod +x drydiff
 
-# Symlink into PATH (recommended)
-ln -s /path/to/drydiff.sh ~/.local/bin/drydiff
+# Copy into PATH
+mkdir -p ~/.local/bin
+cp drydiff ~/.local/bin/
 
-# Or add an alias
-echo "alias drydiff='/path/to/drydiff.sh'" >> ~/.bashrc
+# Make sure ~/.local/bin is in your $PATH, e.g. add to ~/.bashrc or ~/.profile:
+# export PATH="$HOME/.local/bin:$PATH"
 ```
 
 ## Usage
@@ -64,7 +65,7 @@ drydiff --version
 Example output:
 
 ```text
-DryDiff v1.0.0
+DryDiff v1.0.1
 SRC: ./local/
 DST: user@host:/remote/
 RSH: ssh -i ~/.ssh/id_ed25519 -p 2222
